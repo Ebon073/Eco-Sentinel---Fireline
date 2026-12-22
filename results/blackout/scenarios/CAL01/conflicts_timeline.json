@@ -1,0 +1,423 @@
+{
+  "scenario_id": "CAL01",
+  "events": [
+    {
+      "cutoff_step": 18,
+      "minute": 180,
+      "total_conflicts": 5,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_SAT_A": 1,
+        "DRONE_B_vs_GROUND_A": 1,
+        "DRONE_B_vs_SAT_A": 1,
+        "GROUND_A_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 14,
+          "col": 28,
+          "cell_id": "C0924",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.824,
+          "val_a": 0.165,
+          "val_b": 0.99
+        },
+        {
+          "row": 17,
+          "col": 41,
+          "cell_id": "C1129",
+          "sources": [
+            "DRONE_B",
+            "GROUND_A"
+          ],
+          "delta": 0.738,
+          "val_a": 0.0,
+          "val_b": 0.738
+        },
+        {
+          "row": 22,
+          "col": 51,
+          "cell_id": "C1459",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.709,
+          "val_a": 0.149,
+          "val_b": 0.858
+        },
+        {
+          "row": 24,
+          "col": 21,
+          "cell_id": "C1557",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.54,
+          "val_a": 0.081,
+          "val_b": 0.621
+        },
+        {
+          "row": 25,
+          "col": 17,
+          "cell_id": "C1617",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.519,
+          "val_a": 0.054,
+          "val_b": 0.573
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0645,
+        "DRONE_B": -0.0737,
+        "GROUND_A": -0.0629,
+        "SAT_A": -0.0734
+      },
+      "coverage_pct": 25.8,
+      "wind_shifts": []
+    },
+    {
+      "cutoff_step": 30,
+      "minute": 300,
+      "total_conflicts": 3,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_GROUND_A": 1,
+        "GROUND_A_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 57,
+          "col": 5,
+          "cell_id": "C3653",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.655,
+          "val_a": 0.106,
+          "val_b": 0.761
+        },
+        {
+          "row": 29,
+          "col": 49,
+          "cell_id": "C1905",
+          "sources": [
+            "DRONE_A",
+            "GROUND_A"
+          ],
+          "delta": 0.62,
+          "val_a": 0.217,
+          "val_b": 0.837
+        },
+        {
+          "row": 16,
+          "col": 44,
+          "cell_id": "C1068",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.542,
+          "val_a": 0.208,
+          "val_b": 0.75
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0726,
+        "DRONE_B": -0.1011,
+        "GROUND_A": -0.0663,
+        "SAT_A": -0.0854
+      },
+      "coverage_pct": 17.2,
+      "wind_shifts": [
+        {
+          "step": 24,
+          "from_deg": 79.4,
+          "to_deg": 121.4,
+          "delta_deg": 42.0,
+          "speed_from_mps": 8.56,
+          "speed_to_mps": 12.66
+        }
+      ]
+    },
+    {
+      "cutoff_step": 42,
+      "minute": 420,
+      "total_conflicts": 5,
+      "pairwise_conflicts": {
+        "DRONE_B_vs_GROUND_A": 2,
+        "GROUND_A_vs_SAT_A": 3
+      },
+      "conflict_cells": [
+        {
+          "row": 17,
+          "col": 1,
+          "cell_id": "C1089",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.787,
+          "val_a": 0.213,
+          "val_b": 1.0
+        },
+        {
+          "row": 45,
+          "col": 37,
+          "cell_id": "C2917",
+          "sources": [
+            "DRONE_B",
+            "GROUND_A"
+          ],
+          "delta": 0.6,
+          "val_a": 1.0,
+          "val_b": 0.4
+        },
+        {
+          "row": 33,
+          "col": 41,
+          "cell_id": "C2153",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.546,
+          "val_a": 0.0,
+          "val_b": 0.546
+        },
+        {
+          "row": 45,
+          "col": 25,
+          "cell_id": "C2905",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.534,
+          "val_a": 0.0,
+          "val_b": 0.534
+        },
+        {
+          "row": 41,
+          "col": 37,
+          "cell_id": "C2661",
+          "sources": [
+            "DRONE_B",
+            "GROUND_A"
+          ],
+          "delta": 0.458,
+          "val_a": 0.458,
+          "val_b": 0.0
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0759,
+        "DRONE_B": -0.0955,
+        "GROUND_A": -0.0803,
+        "SAT_A": -0.0821
+      },
+      "coverage_pct": 21.3,
+      "wind_shifts": [
+        {
+          "step": 24,
+          "from_deg": 79.5,
+          "to_deg": 122.9,
+          "delta_deg": 43.4,
+          "speed_from_mps": 8.56,
+          "speed_to_mps": 12.54
+        }
+      ]
+    },
+    {
+      "cutoff_step": 54,
+      "minute": 540,
+      "total_conflicts": 5,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_GROUND_A": 2,
+        "DRONE_A_vs_SAT_A": 2,
+        "DRONE_B_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 29,
+          "col": 49,
+          "cell_id": "C1905",
+          "sources": [
+            "DRONE_A",
+            "GROUND_A"
+          ],
+          "delta": 0.936,
+          "val_a": 0.979,
+          "val_b": 0.043
+        },
+        {
+          "row": 46,
+          "col": 41,
+          "cell_id": "C2985",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.851,
+          "val_a": 0.143,
+          "val_b": 0.994
+        },
+        {
+          "row": 40,
+          "col": 21,
+          "cell_id": "C2581",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.65,
+          "val_a": 0.918,
+          "val_b": 0.267
+        },
+        {
+          "row": 29,
+          "col": 17,
+          "cell_id": "C1873",
+          "sources": [
+            "DRONE_A",
+            "GROUND_A"
+          ],
+          "delta": 0.569,
+          "val_a": 0.569,
+          "val_b": 0.0
+        },
+        {
+          "row": 50,
+          "col": 48,
+          "cell_id": "C3248",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.474,
+          "val_a": 0.167,
+          "val_b": 0.641
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0838,
+        "DRONE_B": -0.0784,
+        "GROUND_A": -0.0786,
+        "SAT_A": -0.0928
+      },
+      "coverage_pct": 23.9,
+      "wind_shifts": [
+        {
+          "step": 24,
+          "from_deg": 79.5,
+          "to_deg": 122.9,
+          "delta_deg": 43.4,
+          "speed_from_mps": 8.56,
+          "speed_to_mps": 12.54
+        },
+        {
+          "step": 47,
+          "from_deg": 199.4,
+          "to_deg": 151.9,
+          "delta_deg": 47.5,
+          "speed_from_mps": 11.23,
+          "speed_to_mps": 13.47
+        }
+      ]
+    },
+    {
+      "cutoff_step": 66,
+      "minute": 660,
+      "total_conflicts": 4,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_SAT_A": 1,
+        "DRONE_B_vs_SAT_A": 1,
+        "GROUND_A_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 45,
+          "col": 15,
+          "cell_id": "C2895",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.868,
+          "val_a": 0.868,
+          "val_b": 0.0
+        },
+        {
+          "row": 52,
+          "col": 22,
+          "cell_id": "C3350",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.868,
+          "val_a": 0.894,
+          "val_b": 0.027
+        },
+        {
+          "row": 61,
+          "col": 9,
+          "cell_id": "C3913",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.575,
+          "val_a": 0.0,
+          "val_b": 0.575
+        },
+        {
+          "row": 11,
+          "col": 34,
+          "cell_id": "C0738",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.551,
+          "val_a": 0.245,
+          "val_b": 0.796
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0719,
+        "DRONE_B": -0.08,
+        "GROUND_A": -0.0732,
+        "SAT_A": -0.0895
+      },
+      "coverage_pct": 25.4,
+      "wind_shifts": [
+        {
+          "step": 24,
+          "from_deg": 79.5,
+          "to_deg": 122.9,
+          "delta_deg": 43.4,
+          "speed_from_mps": 8.56,
+          "speed_to_mps": 12.54
+        },
+        {
+          "step": 47,
+          "from_deg": 199.4,
+          "to_deg": 152.3,
+          "delta_deg": 47.1,
+          "speed_from_mps": 11.23,
+          "speed_to_mps": 13.39
+        }
+      ]
+    }
+  ]
+}

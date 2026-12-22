@@ -1,0 +1,137 @@
+# ECO SENTINEL — THE FIRELINE
+# Centralized Simulation, Agent, Optimisation & Benchmarking Configuration
+# NOTE: Parameter values below are initial configurable defaults for development
+# and synthetic scenario benchmarking, not calibrated to a specific field site.
+
+schema_version: "1.0.0"
+
+simulation:
+  grid_size: 64
+  cell_size_m: 100.0
+  timestep_minutes: 10
+  duration_hours: 12
+  random_seed: 42
+  neighbour_model: 8
+  stochastic: true
+  initial_ignition:
+    - [32, 32]
+    - [32, 33]
+
+fire:
+  base_spread_probability: 0.09
+  orthogonal_distance_m: 100.0
+  diagonal_distance_m: 141.421356
+  moisture_extinction: 0.45
+  wind_coeff: 0.045
+  slope_coeff: 0.06
+  burn_duration_steps: 10
+  fuel_depletion_per_step: 0.12
+  min_fuel_to_burn: 0.05
+  intensity_base: 1.0
+  # Reference spread scale used in distance-aware accumulation per 10-min step
+  spread_distance_exponent: 1.0
+
+fuel_types:
+  # code: { name, flammability, fuel_load, moisture_default, move_cost, passable }
+  0:
+    name: "NON_FUEL"
+    flammability: 0.0
+    fuel_load: 0.0
+    moisture_default: 1.0
+    move_cost: 999.0
+    passable: false
+  1:
+    name: "GRASS"
+    flammability: 1.25
+    fuel_load: 0.7
+    moisture_default: 0.14
+    move_cost: 1.0
+    passable: true
+  2:
+    name: "SHRUB"
+    flammability: 1.05
+    fuel_load: 1.0
+    moisture_default: 0.18
+    move_cost: 1.5
+    passable: true
+  3:
+    name: "FOREST"
+    flammability: 0.90
+    fuel_load: 1.5
+    moisture_default: 0.22
+    move_cost: 2.0
+    passable: true
+  4:
+    name: "URBAN_INTERFACE"
+    flammability: 0.75
+    fuel_load: 0.9
+    moisture_default: 0.16
+    move_cost: 1.2
+    passable: true
+
+weather:
+  temperature_c: 34.0
+  humidity_pct: 28.0
+  wind_speed_mps: 6.5
+  # Meteorological direction: degrees FROM which the wind blows (0=N, 90=E, 180=S, 270=W)
+  wind_from_deg: 225.0
+
+agents:
+  initial_units: 4
+  speed_m_per_step: 420.0
+  resource_capacity: 120.0
+  resource_per_suppression_step: 12.0
+  suppression_power: 0.60
+  intensity_resistance_coeff: 0.22
+  cooldown_steps: 1
+  refill_steps: 2
+  refill_threshold_ratio: 0.10
+  depot_positions:
+    - [8, 8]
+    - [8, 55]
+    - [55, 8]
+    - [55, 55]
+  firebreak_length: 4
+  firebreak_resource_cost: 24.0
+  default_positions:
+    - [8, 8]
+    - [8, 55]
+    - [55, 8]
+    - [55, 55]
+    - [32, 6]
+    - [32, 57]
+
+optimisation:
+  default_strategy: "greedy_firebreak"
+  replan_interval: 3
+  max_candidate_targets: 24
+  weights:
+    travel_cost: 1.0
+    intensity_penalty: 0.45
+    vulnerability_priority: 2.5
+    consequence_priority: 1.5
+    counterfactual_priority: 1.8
+    resource_penalty: 0.4
+
+prediction:
+  monte_carlo_runs: 12
+  horizon_steps: 24
+  vulnerability_weights:
+    burn_probability: 1.0
+    ecological_value: 0.45
+    infrastructure_value: 0.55
+
+benchmarking:
+  trials: 30
+  base_seed: 1000
+  strategies:
+    - "none"
+    - "random"
+    - "greedy"
+    - "greedy_firebreak"
+    - "hungarian"
+  default_scenario: "normal"
+
+storage:
+  results_dir: "results"
+  datasets_dir: "datasets"

@@ -1,0 +1,80 @@
+{
+  "scenario_id": "CAL01",
+  "horizon_steps": 6,
+  "horizon_minutes": 60,
+  "rollouts_per_checkpoint": 32,
+  "mean_new_burned_no_control_cells": 357.51,
+  "mean_new_burned_no_trust_cells": 357.44,
+  "mean_new_burned_trust_aware_cells": 341.66,
+  "mean_saved_trust_vs_no_control_cells": 15.85,
+  "mean_saved_no_trust_vs_no_control_cells": 0.07,
+  "mean_gain_trust_vs_no_trust_cells": 15.78,
+  "mean_gain_trust_vs_no_trust_km2": 0.1578,
+  "per_checkpoint": [
+    {
+      "cutoff_step": 18,
+      "initial_affected_cells": 170,
+      "new_burned_no_control_cells": 190.31,
+      "new_burned_no_trust_cells": 190.31,
+      "new_burned_trust_aware_cells": 160.81,
+      "saved_vs_no_control_trust_cells": 29.5,
+      "saved_vs_no_control_no_trust_cells": 0.0,
+      "gain_trust_vs_no_trust_cells": 29.5,
+      "gain_ci95_low_cells": 27.47,
+      "gain_ci95_high_cells": 31.53,
+      "gain_trust_vs_no_trust_km2": 0.295
+    },
+    {
+      "cutoff_step": 30,
+      "initial_affected_cells": 569,
+      "new_burned_no_control_cells": 315.69,
+      "new_burned_no_trust_cells": 315.59,
+      "new_burned_trust_aware_cells": 295.31,
+      "saved_vs_no_control_trust_cells": 20.38,
+      "saved_vs_no_control_no_trust_cells": 0.09,
+      "gain_trust_vs_no_trust_cells": 20.28,
+      "gain_ci95_low_cells": 18.49,
+      "gain_ci95_high_cells": 22.07,
+      "gain_trust_vs_no_trust_km2": 0.2028
+    },
+    {
+      "cutoff_step": 42,
+      "initial_affected_cells": 1211,
+      "new_burned_no_control_cells": 481.06,
+      "new_burned_no_trust_cells": 481.06,
+      "new_burned_trust_aware_cells": 481.06,
+      "saved_vs_no_control_trust_cells": 0.0,
+      "saved_vs_no_control_no_trust_cells": 0.0,
+      "gain_trust_vs_no_trust_cells": 0.0,
+      "gain_ci95_low_cells": 0.0,
+      "gain_ci95_high_cells": 0.0,
+      "gain_trust_vs_no_trust_km2": 0.0
+    },
+    {
+      "cutoff_step": 54,
+      "initial_affected_cells": 2060,
+      "new_burned_no_control_cells": 446.0,
+      "new_burned_no_trust_cells": 445.75,
+      "new_burned_trust_aware_cells": 430.69,
+      "saved_vs_no_control_trust_cells": 15.31,
+      "saved_vs_no_control_no_trust_cells": 0.25,
+      "gain_trust_vs_no_trust_cells": 15.06,
+      "gain_ci95_low_cells": 14.26,
+      "gain_ci95_high_cells": 15.86,
+      "gain_trust_vs_no_trust_km2": 0.1506
+    },
+    {
+      "cutoff_step": 66,
+      "initial_affected_cells": 2920,
+      "new_burned_no_control_cells": 354.5,
+      "new_burned_no_trust_cells": 354.5,
+      "new_burned_trust_aware_cells": 340.44,
+      "saved_vs_no_control_trust_cells": 14.06,
+      "saved_vs_no_control_no_trust_cells": 0.0,
+      "gain_trust_vs_no_trust_cells": 14.06,
+      "gain_ci95_low_cells": 12.03,
+      "gain_ci95_high_cells": 16.09,
+      "gain_trust_vs_no_trust_km2": 0.1406
+    }
+  ]
+}

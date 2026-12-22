@@ -1,0 +1,85 @@
+{
+  "dataset_type": "synthetic_benchmark_the_blackout",
+  "terrain": {
+    "file": "terrain.csv",
+    "raw_rows": 4186,
+    "clean_rows": 4096,
+    "duplicate_cells_removed": 90,
+    "elevation_ft_converted_to_m": 180,
+    "fuel_density_sentinels_fixed": 70,
+    "fuel_moisture_nulls_imputed": 130,
+    "rock_non_fuel_cells": 206,
+    "coord_mapping_verified": true
+  },
+  "thermal_packets": {
+    "file": "thermal_packets.csv",
+    "raw_rows": 60533,
+    "clean_rows": 57256,
+    "duplicate_packet_ids_removed": 1354,
+    "dedupe_rule": "keep latest available_step, then highest quality_hint",
+    "pct_converted_to_fraction": 27162,
+    "nan_values_dropped": 1923,
+    "values_below_zero_clipped": 2405,
+    "values_above_one_clipped": 684,
+    "per_scenario": {
+      "BLIND01": {
+        "clean_rows": 19087,
+        "outliers_flagged_clipped": 1039,
+        "pct_converted": 8706,
+        "mean_latency_steps": 2.6,
+        "max_latency_steps": 12
+      },
+      "BLIND02": {
+        "clean_rows": 19100,
+        "outliers_flagged_clipped": 1031,
+        "pct_converted": 8754,
+        "mean_latency_steps": 2.58,
+        "max_latency_steps": 12
+      },
+      "CAL01": {
+        "clean_rows": 19069,
+        "outliers_flagged_clipped": 1019,
+        "pct_converted": 8847,
+        "mean_latency_steps": 2.58,
+        "max_latency_steps": 12
+      }
+    }
+  },
+  "weather_packets": {
+    "file": "weather_packets.csv",
+    "raw_rows": 4087,
+    "clean_rows": 3916,
+    "duplicate_packet_ids_removed": 171,
+    "kmh_converted_to_ms": 1972,
+    "wind_speed_neg_flagged": 96,
+    "wind_deg_neg_sentinel_to_nan": 99,
+    "wind_deg_over_360_wrapped": 87,
+    "remaining_nulls_ignored_in_fusion": {
+      "wind_speed_ms": 273,
+      "wind_from_deg_clean": 256,
+      "temp_c": 248,
+      "humidity_pct": 315
+    }
+  },
+  "core_reference_weather": {
+    "file": "weather.csv",
+    "raw_rows": 1571,
+    "clean_rows": 1536,
+    "exact_duplicates_removed": 35,
+    "station_hour_duplicates_removed": 0,
+    "dedupe_rule": "drop exact duplicates, then keep first non-null wind_speed per (station_id, hour)",
+    "kmh_converted_to_ms": 794,
+    "wind_speed_nulls": 75,
+    "usage_note": "Intentionally NOT used as per-checkpoint observations (no arrival timestamp); documented as climatological reference only to prevent future weather leakage."
+  },
+  "historical_transitions": {
+    "file": "historical_transitions.csv",
+    "raw_rows": 12120,
+    "clean_rows": 12000,
+    "exact_duplicates_removed": 120,
+    "dedupe_rule": "drop exact duplicate rows deterministically (keep first)",
+    "moisture_nulls_imputed": 300,
+    "moisture_fill_median": 0.277,
+    "scenario_id_note": "scenario_id column holds numeric synthetic record/group IDs 0-119, NOT mission scenario names (CAL01/BLIND01/BLIND02)."
+  }
+}

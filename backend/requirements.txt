@@ -1,0 +1,19 @@
+# Core simulation, ML & API runtime dependencies (verified pinned versions on Python 3.14.6)
+numpy==2.4.6
+scipy==1.18.0
+pandas==3.0.3
+scikit-learn==1.9.0
+xgboost==3.4.1
+PyYAML==6.0.3
+pydantic==2.13.4
+fastapi==0.168.3
+uvicorn==0.40.0
+pytest==9.0.3
+httpx==0.28.1
+
+# Optional geospatial raster/vector stack (installed and verified for GeoTIFF/Shapefile/NetCDF inputs)
+geopandas==1.2.1
+rasterio==1.5.2
+shapely==2.2.0
+netCDF4==1.7.6
+xarray==2026.7.0

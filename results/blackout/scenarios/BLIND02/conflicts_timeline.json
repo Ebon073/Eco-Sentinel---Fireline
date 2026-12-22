@@ -1,0 +1,372 @@
+{
+  "scenario_id": "BLIND02",
+  "events": [
+    {
+      "cutoff_step": 18,
+      "minute": 180,
+      "total_conflicts": 4,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_SAT_A": 1,
+        "DRONE_B_vs_SAT_A": 2,
+        "GROUND_A_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 21,
+          "col": 28,
+          "cell_id": "C1372",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.863,
+          "val_a": 0.863,
+          "val_b": 0.0
+        },
+        {
+          "row": 37,
+          "col": 21,
+          "cell_id": "C2389",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.749,
+          "val_a": 0.831,
+          "val_b": 0.082
+        },
+        {
+          "row": 21,
+          "col": 18,
+          "cell_id": "C1362",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.654,
+          "val_a": 0.211,
+          "val_b": 0.866
+        },
+        {
+          "row": 13,
+          "col": 21,
+          "cell_id": "C0853",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.464,
+          "val_a": 0.471,
+          "val_b": 0.007
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0797,
+        "DRONE_B": -0.0704,
+        "GROUND_A": -0.0619,
+        "SAT_A": -0.0712
+      },
+      "coverage_pct": 25.5,
+      "wind_shifts": []
+    },
+    {
+      "cutoff_step": 30,
+      "minute": 300,
+      "total_conflicts": 5,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_GROUND_A": 1,
+        "DRONE_B_vs_GROUND_A": 2,
+        "DRONE_B_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 18,
+          "col": 37,
+          "cell_id": "C1189",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 1.0,
+          "val_a": 1.0,
+          "val_b": 0.0
+        },
+        {
+          "row": 41,
+          "col": 41,
+          "cell_id": "C2665",
+          "sources": [
+            "DRONE_B",
+            "GROUND_A"
+          ],
+          "delta": 0.859,
+          "val_a": 1.0,
+          "val_b": 0.141
+        },
+        {
+          "row": 53,
+          "col": 45,
+          "cell_id": "C3437",
+          "sources": [
+            "DRONE_A",
+            "GROUND_A"
+          ],
+          "delta": 0.756,
+          "val_a": 0.958,
+          "val_b": 0.202
+        },
+        {
+          "row": 25,
+          "col": 37,
+          "cell_id": "C1637",
+          "sources": [
+            "DRONE_B",
+            "GROUND_A"
+          ],
+          "delta": 0.666,
+          "val_a": 0.91,
+          "val_b": 0.244
+        },
+        {
+          "row": 15,
+          "col": 47,
+          "cell_id": "C1007",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.593,
+          "val_a": 0.094,
+          "val_b": 0.687
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0829,
+        "DRONE_B": -0.1087,
+        "GROUND_A": -0.0725,
+        "SAT_A": -0.0725
+      },
+      "coverage_pct": 19.0,
+      "wind_shifts": [
+        {
+          "step": 22,
+          "from_deg": 78.5,
+          "to_deg": 22.9,
+          "delta_deg": 55.6,
+          "speed_from_mps": 9.17,
+          "speed_to_mps": 9.64
+        }
+      ]
+    },
+    {
+      "cutoff_step": 42,
+      "minute": 420,
+      "total_conflicts": 2,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 31,
+          "col": 36,
+          "cell_id": "C2020",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.496,
+          "val_a": 0.08,
+          "val_b": 0.575
+        },
+        {
+          "row": 16,
+          "col": 41,
+          "cell_id": "C1065",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.453,
+          "val_a": 0.547,
+          "val_b": 1.0
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.1166,
+        "DRONE_B": -0.077,
+        "GROUND_A": -0.0646,
+        "SAT_A": -0.0631
+      },
+      "coverage_pct": 21.5,
+      "wind_shifts": [
+        {
+          "step": 22,
+          "from_deg": 78.5,
+          "to_deg": 22.3,
+          "delta_deg": 56.2,
+          "speed_from_mps": 9.17,
+          "speed_to_mps": 9.61
+        }
+      ]
+    },
+    {
+      "cutoff_step": 54,
+      "minute": 540,
+      "total_conflicts": 4,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_DRONE_B": 1,
+        "DRONE_A_vs_SAT_A": 2,
+        "DRONE_B_vs_SAT_A": 1
+      },
+      "conflict_cells": [
+        {
+          "row": 30,
+          "col": 50,
+          "cell_id": "C1970",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.845,
+          "val_a": 0.858,
+          "val_b": 0.013
+        },
+        {
+          "row": 45,
+          "col": 42,
+          "cell_id": "C2922",
+          "sources": [
+            "DRONE_A",
+            "DRONE_B"
+          ],
+          "delta": 0.842,
+          "val_a": 0.092,
+          "val_b": 0.934
+        },
+        {
+          "row": 34,
+          "col": 27,
+          "cell_id": "C2203",
+          "sources": [
+            "DRONE_A",
+            "SAT_A"
+          ],
+          "delta": 0.713,
+          "val_a": 0.104,
+          "val_b": 0.817
+        },
+        {
+          "row": 35,
+          "col": 40,
+          "cell_id": "C2280",
+          "sources": [
+            "DRONE_B",
+            "SAT_A"
+          ],
+          "delta": 0.46,
+          "val_a": 0.58,
+          "val_b": 0.12
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0944,
+        "DRONE_B": -0.1145,
+        "GROUND_A": -0.0649,
+        "SAT_A": -0.0818
+      },
+      "coverage_pct": 23.6,
+      "wind_shifts": [
+        {
+          "step": 22,
+          "from_deg": 78.5,
+          "to_deg": 22.3,
+          "delta_deg": 56.2,
+          "speed_from_mps": 9.17,
+          "speed_to_mps": 9.61
+        },
+        {
+          "step": 46,
+          "from_deg": 329.5,
+          "to_deg": 245.9,
+          "delta_deg": 83.6,
+          "speed_from_mps": 10.22,
+          "speed_to_mps": 10.59
+        }
+      ]
+    },
+    {
+      "cutoff_step": 66,
+      "minute": 660,
+      "total_conflicts": 3,
+      "pairwise_conflicts": {
+        "DRONE_A_vs_GROUND_A": 1,
+        "GROUND_A_vs_SAT_A": 2
+      },
+      "conflict_cells": [
+        {
+          "row": 21,
+          "col": 9,
+          "cell_id": "C1353",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.757,
+          "val_a": 0.757,
+          "val_b": 0.0
+        },
+        {
+          "row": 13,
+          "col": 57,
+          "cell_id": "C0889",
+          "sources": [
+            "GROUND_A",
+            "SAT_A"
+          ],
+          "delta": 0.595,
+          "val_a": 1.0,
+          "val_b": 0.405
+        },
+        {
+          "row": 37,
+          "col": 53,
+          "cell_id": "C2421",
+          "sources": [
+            "DRONE_A",
+            "GROUND_A"
+          ],
+          "delta": 0.495,
+          "val_a": 0.0,
+          "val_b": 0.495
+        }
+      ],
+      "trust_drops": {
+        "DRONE_A": -0.0753,
+        "DRONE_B": -0.0785,
+        "GROUND_A": -0.0726,
+        "SAT_A": -0.0603
+      },
+      "coverage_pct": 25.2,
+      "wind_shifts": [
+        {
+          "step": 22,
+          "from_deg": 78.5,
+          "to_deg": 22.3,
+          "delta_deg": 56.2,
+          "speed_from_mps": 9.17,
+          "speed_to_mps": 9.61
+        },
+        {
+          "step": 46,
+          "from_deg": 329.5,
+          "to_deg": 242.0,
+          "delta_deg": 87.5,
+          "speed_from_mps": 10.22,
+          "speed_to_mps": 10.59
+        }
+      ]
+    }
+  ]
+}

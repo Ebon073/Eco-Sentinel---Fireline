@@ -1,0 +1,159 @@
+{
+  "cutoff_step": 30,
+  "sources": {
+    "DRONE_A": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Mobile regional sampling; gaps and sensor artifacts possible",
+      "trust": 0.3714,
+      "base_trust": 0.4429,
+      "trust_delta": -0.0715,
+      "packet_count": 1672,
+      "recent_count": 77,
+      "delayed_packet_count": 345,
+      "mean_latency_steps": 2.24,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0532,
+      "conflict_count": 1,
+      "coverage_fraction": 0.0183,
+      "sim_rmse": 0.3545,
+      "reasons": [
+        "Outlier/clipped reading rate 5.3%, down-weighted.",
+        "Contradicted GROUND_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.35)."
+      ]
+    },
+    "DRONE_B": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Independent mobile sampler; can conflict with DRONE_A",
+      "trust": 0.3175,
+      "base_trust": 0.409,
+      "trust_delta": -0.0915,
+      "packet_count": 1970,
+      "recent_count": 122,
+      "delayed_packet_count": 414,
+      "mean_latency_steps": 2.32,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0599,
+      "conflict_count": 2,
+      "coverage_fraction": 0.0295,
+      "sim_rmse": 0.3807,
+      "reasons": [
+        "Outlier/clipped reading rate 6.0%, down-weighted.",
+        "Contradicted GROUND_A (1 cells), SAT_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.38)."
+      ]
+    },
+    "GROUND_A": {
+      "sensor_type": "fixed heat nodes",
+      "thermal_units": "fraction or pct",
+      "description": "Fixed grid anchors, sparse spatial coverage",
+      "trust": 0.3992,
+      "base_trust": 0.4764,
+      "trust_delta": -0.0772,
+      "packet_count": 2327,
+      "recent_count": 177,
+      "delayed_packet_count": 526,
+      "mean_latency_steps": 2.44,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0559,
+      "conflict_count": 4,
+      "coverage_fraction": 0.0332,
+      "sim_rmse": 0.3381,
+      "reasons": [
+        "Outlier/clipped reading rate 5.6%, down-weighted.",
+        "Contradicted DRONE_A (1 cells), DRONE_B (1 cells), SAT_A (2 cells); trust reduced."
+      ]
+    },
+    "SAT_A": {
+      "sensor_type": "remote infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Broad-area sampling, variable latency",
+      "trust": 0.3989,
+      "base_trust": 0.4796,
+      "trust_delta": -0.0807,
+      "packet_count": 1745,
+      "recent_count": 67,
+      "delayed_packet_count": 397,
+      "mean_latency_steps": 2.46,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0504,
+      "conflict_count": 3,
+      "coverage_fraction": 0.0161,
+      "sim_rmse": 0.3445,
+      "reasons": [
+        "Outlier/clipped reading rate 5.0%, down-weighted.",
+        "Contradicted DRONE_B (1 cells), GROUND_A (2 cells); trust reduced."
+      ]
+    }
+  },
+  "pairwise_conflicts": {
+    "DRONE_A_vs_GROUND_A": 1,
+    "DRONE_B_vs_GROUND_A": 1,
+    "DRONE_B_vs_SAT_A": 1,
+    "GROUND_A_vs_SAT_A": 2
+  },
+  "conflict_cells": [
+    {
+      "row": 29,
+      "col": 41,
+      "cell_id": "C1897",
+      "sources": [
+        "GROUND_A",
+        "SAT_A"
+      ],
+      "delta": 0.815,
+      "val_a": 0.815,
+      "val_b": 0.0
+    },
+    {
+      "row": 13,
+      "col": 29,
+      "cell_id": "C0861",
+      "sources": [
+        "GROUND_A",
+        "SAT_A"
+      ],
+      "delta": 0.765,
+      "val_a": 0.0,
+      "val_b": 0.765
+    },
+    {
+      "row": 25,
+      "col": 21,
+      "cell_id": "C1621",
+      "sources": [
+        "DRONE_B",
+        "GROUND_A"
+      ],
+      "delta": 0.64,
+      "val_a": 0.245,
+      "val_b": 0.885
+    },
+    {
+      "row": 23,
+      "col": 52,
+      "cell_id": "C1524",
+      "sources": [
+        "DRONE_B",
+        "SAT_A"
+      ],
+      "delta": 0.541,
+      "val_a": 0.414,
+      "val_b": 0.955
+    },
+    {
+      "row": 41,
+      "col": 13,
+      "cell_id": "C2637",
+      "sources": [
+        "DRONE_A",
+        "GROUND_A"
+      ],
+      "delta": 0.473,
+      "val_a": 0.0,
+      "val_b": 0.473
+    }
+  ]
+}

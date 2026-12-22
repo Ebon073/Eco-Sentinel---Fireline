@@ -1,0 +1,186 @@
+{
+  "cutoff_step": 18,
+  "timeline": [
+    {
+      "step": 0,
+      "wind_speed_mps": 7.388,
+      "wind_from_deg": 71.81,
+      "wind_to_deg": 251.81,
+      "temp_c": 21.96,
+      "humidity_pct": 44.91,
+      "n_stations": 57
+    },
+    {
+      "step": 1,
+      "wind_speed_mps": 7.388,
+      "wind_from_deg": 71.81,
+      "wind_to_deg": 251.81,
+      "temp_c": 21.96,
+      "humidity_pct": 44.91,
+      "n_stations": 57
+    },
+    {
+      "step": 2,
+      "wind_speed_mps": 7.388,
+      "wind_from_deg": 71.81,
+      "wind_to_deg": 251.81,
+      "temp_c": 21.96,
+      "humidity_pct": 44.91,
+      "n_stations": 57
+    },
+    {
+      "step": 3,
+      "wind_speed_mps": 8.002,
+      "wind_from_deg": 70.31,
+      "wind_to_deg": 250.31,
+      "temp_c": 22.2,
+      "humidity_pct": 45.0,
+      "n_stations": 64
+    },
+    {
+      "step": 4,
+      "wind_speed_mps": 8.548,
+      "wind_from_deg": 68.79,
+      "wind_to_deg": 248.79,
+      "temp_c": 22.45,
+      "humidity_pct": 45.09,
+      "n_stations": 59
+    },
+    {
+      "step": 5,
+      "wind_speed_mps": 8.548,
+      "wind_from_deg": 68.79,
+      "wind_to_deg": 248.79,
+      "temp_c": 22.45,
+      "humidity_pct": 45.09,
+      "n_stations": 59
+    },
+    {
+      "step": 6,
+      "wind_speed_mps": 8.222,
+      "wind_from_deg": 70.85,
+      "wind_to_deg": 250.85,
+      "temp_c": 22.89,
+      "humidity_pct": 45.69,
+      "n_stations": 64
+    },
+    {
+      "step": 7,
+      "wind_speed_mps": 7.879,
+      "wind_from_deg": 73.11,
+      "wind_to_deg": 253.11,
+      "temp_c": 23.3,
+      "humidity_pct": 46.29,
+      "n_stations": 59
+    },
+    {
+      "step": 8,
+      "wind_speed_mps": 7.879,
+      "wind_from_deg": 73.11,
+      "wind_to_deg": 253.11,
+      "temp_c": 23.3,
+      "humidity_pct": 46.29,
+      "n_stations": 59
+    },
+    {
+      "step": 9,
+      "wind_speed_mps": 7.477,
+      "wind_from_deg": 74.84,
+      "wind_to_deg": 254.84,
+      "temp_c": 23.51,
+      "humidity_pct": 45.82,
+      "n_stations": 63
+    },
+    {
+      "step": 10,
+      "wind_speed_mps": 7.013,
+      "wind_from_deg": 76.38,
+      "wind_to_deg": 256.38,
+      "temp_c": 23.76,
+      "humidity_pct": 45.3,
+      "n_stations": 52
+    },
+    {
+      "step": 11,
+      "wind_speed_mps": 7.013,
+      "wind_from_deg": 76.38,
+      "wind_to_deg": 256.38,
+      "temp_c": 23.76,
+      "humidity_pct": 45.3,
+      "n_stations": 52
+    },
+    {
+      "step": 12,
+      "wind_speed_mps": 7.159,
+      "wind_from_deg": 76.42,
+      "wind_to_deg": 256.42,
+      "temp_c": 23.82,
+      "humidity_pct": 44.6,
+      "n_stations": 61
+    },
+    {
+      "step": 13,
+      "wind_speed_mps": 7.292,
+      "wind_from_deg": 76.46,
+      "wind_to_deg": 256.46,
+      "temp_c": 23.88,
+      "humidity_pct": 43.92,
+      "n_stations": 54
+    },
+    {
+      "step": 14,
+      "wind_speed_mps": 7.292,
+      "wind_from_deg": 76.46,
+      "wind_to_deg": 256.46,
+      "temp_c": 23.88,
+      "humidity_pct": 43.92,
+      "n_stations": 54
+    },
+    {
+      "step": 15,
+      "wind_speed_mps": 7.844,
+      "wind_from_deg": 77.94,
+      "wind_to_deg": 257.94,
+      "temp_c": 24.11,
+      "humidity_pct": 45.19,
+      "n_stations": 61
+    },
+    {
+      "step": 16,
+      "wind_speed_mps": 8.474,
+      "wind_from_deg": 79.83,
+      "wind_to_deg": 259.83,
+      "temp_c": 24.36,
+      "humidity_pct": 46.56,
+      "n_stations": 45
+    },
+    {
+      "step": 17,
+      "wind_speed_mps": 8.474,
+      "wind_from_deg": 79.83,
+      "wind_to_deg": 259.83,
+      "temp_c": 24.36,
+      "humidity_pct": 46.56,
+      "n_stations": 45
+    },
+    {
+      "step": 18,
+      "wind_speed_mps": 8.338,
+      "wind_from_deg": 79.76,
+      "wind_to_deg": 259.76,
+      "temp_c": 24.46,
+      "humidity_pct": 45.92,
+      "n_stations": 46
+    }
+  ],
+  "shifts": [],
+  "latest": {
+    "step": 18,
+    "wind_speed_mps": 8.338,
+    "wind_from_deg": 79.76,
+    "wind_to_deg": 259.76,
+    "temp_c": 24.46,
+    "humidity_pct": 45.92,
+    "n_stations": 46
+  }
+}

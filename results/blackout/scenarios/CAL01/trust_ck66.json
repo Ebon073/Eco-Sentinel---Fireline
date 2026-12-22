@@ -1,0 +1,149 @@
+{
+  "cutoff_step": 66,
+  "sources": {
+    "DRONE_A": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Mobile regional sampling; gaps and sensor artifacts possible",
+      "trust": 0.371,
+      "base_trust": 0.4429,
+      "trust_delta": -0.0719,
+      "packet_count": 3792,
+      "recent_count": 121,
+      "delayed_packet_count": 848,
+      "mean_latency_steps": 2.45,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0493,
+      "conflict_count": 2,
+      "coverage_fraction": 0.0291,
+      "sim_rmse": 0.3633,
+      "reasons": [
+        "Outlier/clipped reading rate 4.9%, down-weighted.",
+        "Contradicted DRONE_B (1 cells), SAT_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.36)."
+      ]
+    },
+    "DRONE_B": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Independent mobile sampler; can conflict with DRONE_A",
+      "trust": 0.329,
+      "base_trust": 0.409,
+      "trust_delta": -0.08,
+      "packet_count": 3765,
+      "recent_count": 127,
+      "delayed_packet_count": 898,
+      "mean_latency_steps": 2.56,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0531,
+      "conflict_count": 2,
+      "coverage_fraction": 0.031,
+      "sim_rmse": 0.3729,
+      "reasons": [
+        "Outlier/clipped reading rate 5.3%, down-weighted.",
+        "Contradicted DRONE_A (1 cells), SAT_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.37)."
+      ]
+    },
+    "GROUND_A": {
+      "sensor_type": "fixed heat nodes",
+      "thermal_units": "fraction or pct",
+      "description": "Fixed grid anchors, sparse spatial coverage",
+      "trust": 0.4032,
+      "base_trust": 0.4764,
+      "trust_delta": -0.0732,
+      "packet_count": 5284,
+      "recent_count": 169,
+      "delayed_packet_count": 1181,
+      "mean_latency_steps": 2.42,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.056,
+      "conflict_count": 1,
+      "coverage_fraction": 0.0317,
+      "sim_rmse": 0.3582,
+      "reasons": [
+        "Outlier/clipped reading rate 5.6%, down-weighted.",
+        "Contradicted SAT_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.36)."
+      ]
+    },
+    "SAT_A": {
+      "sensor_type": "remote infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Broad-area sampling, variable latency",
+      "trust": 0.3901,
+      "base_trust": 0.4796,
+      "trust_delta": -0.0895,
+      "packet_count": 3718,
+      "recent_count": 204,
+      "delayed_packet_count": 822,
+      "mean_latency_steps": 2.43,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0568,
+      "conflict_count": 3,
+      "coverage_fraction": 0.0493,
+      "sim_rmse": 0.387,
+      "reasons": [
+        "Outlier/clipped reading rate 5.7%, down-weighted.",
+        "Contradicted DRONE_A (1 cells), DRONE_B (1 cells), GROUND_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.39)."
+      ]
+    }
+  },
+  "pairwise_conflicts": {
+    "DRONE_A_vs_DRONE_B": 1,
+    "DRONE_A_vs_SAT_A": 1,
+    "DRONE_B_vs_SAT_A": 1,
+    "GROUND_A_vs_SAT_A": 1
+  },
+  "conflict_cells": [
+    {
+      "row": 45,
+      "col": 15,
+      "cell_id": "C2895",
+      "sources": [
+        "DRONE_A",
+        "DRONE_B"
+      ],
+      "delta": 0.868,
+      "val_a": 0.868,
+      "val_b": 0.0
+    },
+    {
+      "row": 52,
+      "col": 22,
+      "cell_id": "C3350",
+      "sources": [
+        "DRONE_A",
+        "SAT_A"
+      ],
+      "delta": 0.868,
+      "val_a": 0.894,
+      "val_b": 0.027
+    },
+    {
+      "row": 61,
+      "col": 9,
+      "cell_id": "C3913",
+      "sources": [
+        "GROUND_A",
+        "SAT_A"
+      ],
+      "delta": 0.575,
+      "val_a": 0.0,
+      "val_b": 0.575
+    },
+    {
+      "row": 11,
+      "col": 34,
+      "cell_id": "C0738",
+      "sources": [
+        "DRONE_B",
+        "SAT_A"
+      ],
+      "delta": 0.551,
+      "val_a": 0.245,
+      "val_b": 0.796
+    }
+  ]
+}

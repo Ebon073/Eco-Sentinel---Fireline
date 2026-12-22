@@ -1,0 +1,13 @@
+{
+  "model": "logistic_regression_historical_transitions",
+  "n_samples": 12000,
+  "positive_rate": 0.1967,
+  "train_roc_auc": 0.8328,
+  "train_brier": 0.1163,
+  "intercept": -1.203454,
+  "coef_fuel_density": 3.064411,
+  "coef_moisture": -4.918963,
+  "coef_slope_deg": 0.045225,
+  "coef_wind_toward_ms": 0.121513,
+  "coef_distance_norm": -0.867748
+}

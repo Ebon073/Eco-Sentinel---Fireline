@@ -1,0 +1,195 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-app: #060a12;
+  --bg-card: #0b121e;
+  --bg-card-alt: #080d16;
+  --border-card: #1e2d45;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+html.high-contrast {
+  color-scheme: light;
+  --bg-app: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f1f5f9;
+  --border-card: #94a3b8;
+  --text-primary: #0f172a;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.command-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem;
+}
+
+.command-card-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 0.75rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.command-card-interactive:hover {
+  border-color: #38bdf8;
+}
+
+/* High-contrast light mode surface & text overrides */
+html.high-contrast body,
+html.high-contrast header,
+html.high-contrast aside,
+html.high-contrast footer,
+html.high-contrast .bg-\[\#060a12\],
+html.high-contrast .bg-\[\#080d16\],
+html.high-contrast .bg-\[\#080d16\]\/95,
+html.high-contrast .bg-\[\#0a111d\],
+html.high-contrast .bg-\[\#0b121e\],
+html.high-contrast .bg-\[\#0b121e\]\/95,
+html.high-contrast .bg-\[\#0b111c\],
+html.high-contrast .bg-slate-900,
+html.high-contrast .bg-slate-900\/70,
+html.high-contrast .bg-slate-950 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html.high-contrast .command-card,
+html.high-contrast .command-card-interactive {
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+html.high-contrast .border-\[\#1e2d45\],
+html.high-contrast .border-\[\#182233\],
+html.high-contrast .border-slate-800,
+html.high-contrast .border-slate-800\/80,
+html.high-contrast .border-slate-700 {
+  border-color: #94a3b8 !important;
+}
+
+html.high-contrast .text-slate-100,
+html.high-contrast .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.high-contrast .text-slate-300,
+html.high-contrast .text-slate-400,
+html.high-contrast .text-slate-500 {
+  color: #334155 !important;
+}
+
+/* Accessible focus rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+input[type="range"] {
+  accent-color: #f97316;
+}
+
+/* Leaflet styling */
+.leaflet-container {
+  background: #080d16;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b121e;
+  color: #e2e8f0;
+  border: 1px solid #1e2d45;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+.leaflet-control-zoom a {
+  background: #0b121e !important;
+  color: #e2e8f0 !important;
+  border-color: #1e2d45 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 13, 22, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Clean print / PDF report layout */
+@media print {
+  aside,
+  header,
+  footer,
+  button,
+  .sticky {
+    display: none !important;
+  }
+  body,
+  .command-card,
+  .command-card-interactive {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 11px !important;
+  }
+  tr,
+  section {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

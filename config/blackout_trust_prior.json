@@ -1,0 +1,89 @@
+{
+  "fitted_on": "CAL01",
+  "fitted_checkpoints": [
+    18,
+    30,
+    42,
+    54,
+    66
+  ],
+  "truth_steps_available": [
+    18,
+    30,
+    42,
+    54,
+    66
+  ],
+  "max_alignment_age_steps": 1,
+  "alignment_note": "calibration_truth.csv only contains checkpoint steps (18, 30, 42, 54, 66); packets are aligned to exact event_step when present or nearest checkpoint within 1 step(s).",
+  "sources": {
+    "DRONE_A": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Mobile regional sampling; gaps and sensor artifacts possible",
+      "n_matched": 1118,
+      "mean_age_steps": 0.0,
+      "max_age_steps": 0,
+      "bias_vs_burning": 0.1829,
+      "rmse_vs_burning": 0.3303,
+      "corr_with_burning": 0.4974,
+      "bias_vs_affected": -0.0747,
+      "rmse_vs_affected": 0.4723,
+      "corr_with_affected": 0.3161,
+      "outlier_rate": 0.0572,
+      "mean_latency_steps": 2.54,
+      "base_trust": 0.4429
+    },
+    "DRONE_B": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Independent mobile sampler; can conflict with DRONE_A",
+      "n_matched": 1275,
+      "mean_age_steps": 0.0,
+      "max_age_steps": 0,
+      "bias_vs_burning": 0.2036,
+      "rmse_vs_burning": 0.3512,
+      "corr_with_burning": 0.5066,
+      "bias_vs_affected": 0.0342,
+      "rmse_vs_affected": 0.4307,
+      "corr_with_affected": 0.3614,
+      "outlier_rate": 0.058,
+      "mean_latency_steps": 2.74,
+      "base_trust": 0.409
+    },
+    "GROUND_A": {
+      "sensor_type": "fixed heat nodes",
+      "thermal_units": "fraction or pct",
+      "description": "Fixed grid anchors, sparse spatial coverage",
+      "n_matched": 1093,
+      "mean_age_steps": 0.172,
+      "max_age_steps": 1,
+      "bias_vs_burning": 0.1637,
+      "rmse_vs_burning": 0.3098,
+      "corr_with_burning": 0.4208,
+      "bias_vs_affected": 0.0054,
+      "rmse_vs_affected": 0.4276,
+      "corr_with_affected": 0.2436,
+      "outlier_rate": 0.0558,
+      "mean_latency_steps": 2.07,
+      "base_trust": 0.4764
+    },
+    "SAT_A": {
+      "sensor_type": "remote infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Broad-area sampling, variable latency",
+      "n_matched": 1805,
+      "mean_age_steps": 0.0,
+      "max_age_steps": 0,
+      "bias_vs_burning": 0.1765,
+      "rmse_vs_burning": 0.3079,
+      "corr_with_burning": 0.4418,
+      "bias_vs_affected": 0.0358,
+      "rmse_vs_affected": 0.3906,
+      "corr_with_affected": 0.3424,
+      "outlier_rate": 0.0554,
+      "mean_latency_steps": 2.39,
+      "base_trust": 0.4796
+    }
+  }
+}

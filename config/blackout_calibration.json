@@ -1,0 +1,21 @@
+{
+  "method": "hgb_platt",
+  "selected_shrinkage": {
+    "burning_now": 0.3,
+    "affected_now": 0.15,
+    "new_affected_3": 0.3,
+    "new_affected_6": 0.15
+  },
+  "train_checkpoints": [
+    18,
+    30,
+    42
+  ],
+  "test_checkpoints": [
+    54,
+    66
+  ],
+  "n_particles": 192,
+  "rollouts_per_particle": 2,
+  "seed": 42
+}

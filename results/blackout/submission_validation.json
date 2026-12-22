@@ -1,0 +1,48 @@
+{
+  "valid": true,
+  "rows": 40960,
+  "expected_rows": 40960,
+  "scenarios": [
+    "BLIND01",
+    "BLIND02"
+  ],
+  "checkpoints": {
+    "BLIND01": [
+      18,
+      30,
+      42,
+      54,
+      66
+    ],
+    "BLIND02": [
+      18,
+      30,
+      42,
+      54,
+      66
+    ]
+  },
+  "mono_violations": 0,
+  "burn_gt_aff_violations": 0,
+  "new_gt_remaining_violations": 0,
+  "issues": [],
+  "output_path": "results/blackout/submission_predictions.csv",
+  "file_bytes": 2103096,
+  "line_endings": "LF",
+  "runtimes_sec": {
+    "BLIND01": {
+      "18": 4.561,
+      "30": 3.942,
+      "42": 4.089,
+      "54": 4.281,
+      "66": 4.775
+    },
+    "BLIND02": {
+      "18": 4.945,
+      "30": 6029.226,
+      "42": 3.161,
+      "54": 5.78,
+      "66": 6.737
+    }
+  }
+}

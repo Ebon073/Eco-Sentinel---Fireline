@@ -1,0 +1,133 @@
+{
+  "cutoff_step": 30,
+  "sources": {
+    "DRONE_A": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Mobile regional sampling; gaps and sensor artifacts possible",
+      "trust": 0.3703,
+      "base_trust": 0.4429,
+      "trust_delta": -0.0726,
+      "packet_count": 1652,
+      "recent_count": 62,
+      "delayed_packet_count": 354,
+      "mean_latency_steps": 2.33,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0484,
+      "conflict_count": 2,
+      "coverage_fraction": 0.0149,
+      "sim_rmse": 0.3073,
+      "reasons": [
+        "Outlier/clipped reading rate 4.8%, down-weighted.",
+        "Contradicted DRONE_B (1 cells), GROUND_A (1 cells); trust reduced."
+      ]
+    },
+    "DRONE_B": {
+      "sensor_type": "mobile infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Independent mobile sampler; can conflict with DRONE_A",
+      "trust": 0.3079,
+      "base_trust": 0.409,
+      "trust_delta": -0.1011,
+      "packet_count": 1908,
+      "recent_count": 98,
+      "delayed_packet_count": 445,
+      "mean_latency_steps": 2.47,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.054,
+      "conflict_count": 1,
+      "coverage_fraction": 0.0239,
+      "sim_rmse": 0.4294,
+      "reasons": [
+        "Outlier/clipped reading rate 5.4%, down-weighted.",
+        "Contradicted DRONE_A (1 cells); trust reduced.",
+        "Diverged from ensemble forecast (RMSE 0.43)."
+      ]
+    },
+    "GROUND_A": {
+      "sensor_type": "fixed heat nodes",
+      "thermal_units": "fraction or pct",
+      "description": "Fixed grid anchors, sparse spatial coverage",
+      "trust": 0.4101,
+      "base_trust": 0.4764,
+      "trust_delta": -0.0663,
+      "packet_count": 2325,
+      "recent_count": 168,
+      "delayed_packet_count": 451,
+      "mean_latency_steps": 2.21,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0508,
+      "conflict_count": 2,
+      "coverage_fraction": 0.0322,
+      "sim_rmse": 0.3049,
+      "reasons": [
+        "Outlier/clipped reading rate 5.1%, down-weighted.",
+        "Contradicted DRONE_A (1 cells), SAT_A (1 cells); trust reduced."
+      ]
+    },
+    "SAT_A": {
+      "sensor_type": "remote infrared",
+      "thermal_units": "fraction or pct",
+      "description": "Broad-area sampling, variable latency",
+      "trust": 0.3942,
+      "base_trust": 0.4796,
+      "trust_delta": -0.0854,
+      "packet_count": 1709,
+      "recent_count": 51,
+      "delayed_packet_count": 407,
+      "mean_latency_steps": 2.47,
+      "max_latency_steps": 12,
+      "outlier_rate": 0.0638,
+      "conflict_count": 1,
+      "coverage_fraction": 0.0122,
+      "sim_rmse": 0.3195,
+      "reasons": [
+        "Outlier/clipped reading rate 6.4%, down-weighted.",
+        "Contradicted GROUND_A (1 cells); trust reduced."
+      ]
+    }
+  },
+  "pairwise_conflicts": {
+    "DRONE_A_vs_DRONE_B": 1,
+    "DRONE_A_vs_GROUND_A": 1,
+    "GROUND_A_vs_SAT_A": 1
+  },
+  "conflict_cells": [
+    {
+      "row": 57,
+      "col": 5,
+      "cell_id": "C3653",
+      "sources": [
+        "GROUND_A",
+        "SAT_A"
+      ],
+      "delta": 0.655,
+      "val_a": 0.106,
+      "val_b": 0.761
+    },
+    {
+      "row": 29,
+      "col": 49,
+      "cell_id": "C1905",
+      "sources": [
+        "DRONE_A",
+        "GROUND_A"
+      ],
+      "delta": 0.62,
+      "val_a": 0.217,
+      "val_b": 0.837
+    },
+    {
+      "row": 16,
+      "col": 44,
+      "cell_id": "C1068",
+      "sources": [
+        "DRONE_A",
+        "DRONE_B"
+      ],
+      "delta": 0.542,
+      "val_a": 0.208,
+      "val_b": 0.75
+    }
+  ]
+}
