@@ -26,34 +26,48 @@ export const PlaybackControls: React.FC<Props> = ({
   onSeek,
   onSpeedChange,
 }) => {
+  const noFrames = maxStep <= 0;
+
   return (
     <div className="command-card flex flex-wrap items-center gap-3 px-4 py-3">
       <div className="flex items-center gap-1.5">
         <button
+          type="button"
           onClick={onRestart}
-          className="rounded-md border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700"
+          disabled={noFrames || step <= 0}
+          aria-label="Restart simulation"
           title="Restart"
+          className="rounded-md border border-slate-700 bg-slate-800/90 p-2 text-slate-200 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
         <button
+          type="button"
           onClick={onStepBack}
-          className="rounded-md border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700"
+          disabled={noFrames || step <= 0}
+          aria-label="Step backward"
           title="Step backward"
+          className="rounded-md border border-slate-700 bg-slate-800/90 p-2 text-slate-200 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <SkipBack className="h-4 w-4" />
         </button>
         <button
+          type="button"
           onClick={onTogglePlay}
-          className="rounded-md bg-orange-600 px-3 py-2 text-white hover:bg-orange-500"
+          disabled={noFrames}
+          aria-label={isPlaying ? "Pause simulation" : "Play simulation"}
           title={isPlaying ? "Pause" : "Play"}
+          className="rounded-md bg-gradient-to-r from-orange-600 to-amber-600 px-3.5 py-2 text-white shadow-md shadow-orange-950/50 transition hover:from-orange-500 hover:to-amber-500 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </button>
         <button
+          type="button"
           onClick={onStepForward}
-          className="rounded-md border border-slate-700 bg-slate-800 p-2 text-slate-200 hover:bg-slate-700"
+          disabled={noFrames || step >= maxStep}
+          aria-label="Step forward"
           title="Step forward"
+          className="rounded-md border border-slate-700 bg-slate-800/90 p-2 text-slate-200 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <SkipForward className="h-4 w-4" />
         </button>
@@ -65,24 +79,28 @@ export const PlaybackControls: React.FC<Props> = ({
           min={0}
           max={Math.max(0, maxStep)}
           value={step}
+          disabled={noFrames}
           onChange={(e) => onSeek(Number(e.target.value))}
+          aria-label="Simulation timeline step"
           className="w-full"
         />
-        <span className="whitespace-nowrap font-mono text-xs text-slate-300">
+        <span className="whitespace-nowrap font-mono text-xs tabular-nums text-slate-300">
           {step}/{maxStep} ({step * 10} min)
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-slate-400">
-        <span>Speed</span>
+      <div className="flex items-center gap-1.5 text-xs text-slate-400">
+        <span className="mr-0.5">Speed</span>
         {[1, 2, 4].map((s) => (
           <button
+            type="button"
             key={s}
             onClick={() => onSpeedChange(s)}
-            className={`rounded px-2 py-1 font-mono ${
+            aria-pressed={speed === s}
+            className={`rounded-md px-2.5 py-1 font-mono transition ${
               speed === s
-                ? "bg-orange-600 text-white"
-                : "border border-slate-700 bg-slate-800 text-slate-300"
+                ? "bg-orange-600 text-white shadow-sm"
+                : "border border-slate-700 bg-slate-800/90 text-slate-300 hover:bg-slate-700"
             }`}
           >
             {s}×

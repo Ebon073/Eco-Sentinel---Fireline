@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Eye, HelpCircle } from "lucide-react";
+import { AlertTriangle, Eye, HelpCircle, Radio, ShieldCheck, Wind, Zap } from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { BlackoutGridCanvas } from "../components/BlackoutGridCanvas";
-import { SectionCard } from "../components/UiPrimitives";
+import { KpiCard, SectionCard } from "../components/UiPrimitives";
 import { useApp } from "../context/AppContext";
 
 const CHECKPOINTS = [18, 30, 42, 54, 66];
@@ -207,6 +207,50 @@ export const BlackoutPage: React.FC = () => {
         </div>
       </div>
 
+      {/* 4-Card KPI Summary Strip */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
+          label="Sensor Coverage"
+          value={stateData?.coverage_pct !== undefined ? `${stateData.coverage_pct}` : "—"}
+          unit="%"
+          hint={`Step ${checkpoint} (T+${checkpoint * 10} min)`}
+          tooltip="Fraction of 4,096 cells with trustworthy recent thermal observation."
+          icon={Radio}
+          accentClass="text-cyan-300"
+        />
+        <KpiCard
+          label="Active Conflicts"
+          value={String(activeConflicts.length)}
+          unit="cells"
+          hint={activeConflicts.length > 0 ? "Peer disagreements flagged" : "Sensors consistent"}
+          tooltip="Cells where visible sources disagree by >= 0.45 thermal fraction."
+          icon={Zap}
+          accentClass={activeConflicts.length > 0 ? "text-rose-400" : "text-emerald-300"}
+        />
+        <KpiCard
+          label="Fused Wind"
+          value={weatherData?.latest ? `${Number(weatherData.latest.wind_speed_mps).toFixed(1)}` : "—"}
+          unit="m/s"
+          hint={weatherData?.latest ? `From ${Number(weatherData.latest.wind_from_deg).toFixed(0)}°` : "Station IDW fusion"}
+          tooltip="Inverse-distance-weighted wind speed and direction at cutoff step."
+          icon={Wind}
+          accentClass="text-amber-300"
+        />
+        <KpiCard
+          label="Closed-Loop Gain"
+          value={
+            closedLoopData?.mean_gain_trust_vs_no_trust_cells !== undefined
+              ? `${closedLoopData.mean_gain_trust_vs_no_trust_cells >= 0 ? "+" : ""}${closedLoopData.mean_gain_trust_vs_no_trust_cells}`
+              : "—"
+          }
+          unit="cells"
+          hint="Trust-aware vs raw sensors (CAL01)"
+          tooltip="Mean extra cells saved per checkpoint over the no-trust baseline in +60m simulator rollouts."
+          icon={ShieldCheck}
+          accentClass="text-emerald-400"
+        />
+      </div>
+
       {/* Block 1: Controls, Timeline, Coverage & Synchronized Forecast Comparison */}
       <SectionCard
         title="THE BLACKOUT — Partial Observability & Forecast Comparison"
@@ -396,6 +440,43 @@ export const BlackoutPage: React.FC = () => {
                 colorBlindSafe={colorBlindSafe}
                 ariaLabel={`Shannon entropy uncertainty map for ${scenario} at step ${checkpoint}`}
               />
+            </div>
+
+            {/* Accessible Colour + Pattern Legend */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-slate-800 bg-[#080d16] px-3.5 py-2.5 text-xs text-slate-300">
+              <span className="font-semibold text-slate-200">Legend:</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold text-slate-950 ${colorBlindSafe ? "bg-[#0072B2]" : "bg-[#38bdf8]"}`}>A</span>
+                DRONE_A
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold text-slate-950 ${colorBlindSafe ? "bg-[#CC79A7]" : "bg-[#f472b6]"}`}>B</span>
+                DRONE_B
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold text-slate-950 ${colorBlindSafe ? "bg-[#E69F00]" : "bg-[#a3e635]"}`}>G</span>
+                GROUND_A
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold text-slate-950 ${colorBlindSafe ? "bg-[#56B4E9]" : "bg-[#fbbf24]"}`}>S</span>
+                SAT_A
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-block h-3 w-3 rounded-sm ${colorBlindSafe ? "bg-[#D55E00]" : "bg-orange-500"}`} />
+                Active Fire P(burn)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-block h-3 w-3 rounded-sm ${colorBlindSafe ? "bg-[#F0E442]" : "bg-yellow-400"}`} />
+                New Spread (+30/60m)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className={`inline-block h-3 w-3 rounded-sm ${colorBlindSafe ? "bg-[#56B4E9]" : "bg-purple-400"}`} />
+                Entropy (Uncertainty)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-3 w-3 rounded-sm border border-slate-500 bg-slate-900" />
+                Hatched = Missing obs
+              </span>
             </div>
           </div>
         )}

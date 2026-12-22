@@ -74,12 +74,12 @@ export const CommandLayout: React.FC<{ children: React.ReactNode }> = ({ childre
           }`}
         >
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-orange-500/40 bg-orange-500/15 text-orange-400">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-orange-400/50 bg-gradient-to-br from-orange-500/30 to-red-600/20 text-orange-300 shadow-lg shadow-orange-950/50">
               <Flame className="h-5 w-5" />
             </div>
             {!isCollapsed && (
               <div className="min-w-0">
-                <div className="truncate text-sm font-bold tracking-wider text-slate-100">
+                <div className="truncate bg-gradient-to-r from-slate-100 via-orange-100 to-amber-200 bg-clip-text text-sm font-extrabold tracking-wider text-transparent">
                   ECO SENTINEL
                 </div>
                 <div className="truncate text-xs font-medium text-emerald-400">
@@ -118,12 +118,12 @@ export const CommandLayout: React.FC<{ children: React.ReactNode }> = ({ childre
                   isCollapsed ? "justify-center px-2" : "gap-3 px-3"
                 } ${
                   active
-                    ? "border border-emerald-500/35 bg-emerald-950/40 text-emerald-300"
+                    ? "border border-emerald-500/40 bg-gradient-to-r from-emerald-950/60 to-cyan-950/30 text-emerald-200 shadow-sm"
                     : "border border-transparent text-slate-300 hover:bg-slate-900/70 hover:text-white"
                 }`}
               >
                 {active && !isCollapsed && (
-                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-emerald-400" />
+                  <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-gradient-to-b from-emerald-400 to-cyan-400" />
                 )}
                 <Icon className={`h-4 w-4 shrink-0 ${active ? "text-emerald-400" : "text-slate-400"}`} />
                 {!isCollapsed && (
@@ -145,10 +145,10 @@ export const CommandLayout: React.FC<{ children: React.ReactNode }> = ({ childre
                 setTourOpen(true);
                 setMobileOpen(false);
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-950/30 px-3 py-2 text-xs font-medium text-cyan-200 transition hover:bg-cyan-900/40"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-500/40 bg-gradient-to-r from-cyan-950/50 to-emerald-950/40 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:border-cyan-400/70 hover:from-cyan-900/50"
             >
               <Compass className="h-4 w-4" />
-              Guided Demo (4 steps)
+              Guided Demo (5 steps)
             </button>
           )}
           {!isMobile && (
@@ -260,17 +260,23 @@ export const CommandLayout: React.FC<{ children: React.ReactNode }> = ({ childre
             </span>
 
             <span
-              className={`rounded-md border px-2.5 py-1.5 font-mono font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono font-medium ${
                 simStatus === "ACTIVE"
                   ? "border-orange-500/40 bg-orange-950/40 text-orange-300"
                   : "border-sky-500/40 bg-sky-950/40 text-sky-300"
               }`}
             >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${
+                  simStatus === "ACTIVE" ? "status-dot-pulse bg-orange-400" : "bg-sky-400"
+                }`}
+              />
               {simStatus}
             </span>
 
             <span
-              className={`rounded-md border px-2.5 py-1.5 font-mono ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono ${
                 online
                   ? "border-emerald-500/40 bg-emerald-950/40 text-emerald-300"
                   : offlineDemoMode
@@ -278,6 +284,12 @@ export const CommandLayout: React.FC<{ children: React.ReactNode }> = ({ childre
                   : "border-red-500/40 bg-red-950/40 text-red-300"
               }`}
             >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${
+                  online ? "status-dot-pulse bg-emerald-400" : offlineDemoMode ? "bg-amber-400" : "bg-red-400"
+                }`}
+              />
               {online ? `API ${health?.latencyMs ?? "—"}ms` : offlineDemoMode ? "DEMO SNAPSHOT" : "OFFLINE"}
             </span>
           </div>

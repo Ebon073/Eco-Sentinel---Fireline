@@ -272,7 +272,18 @@ export const CommandPage: React.FC = () => {
             </div>
 
             <div className="border-t border-slate-800 pt-3 text-xs text-slate-300">
-              <div className="font-semibold text-slate-200">Active Layer: {layer.toUpperCase()}</div>
+              <div className="font-semibold text-slate-200">
+                Active Layer:{" "}
+                <span className="text-cyan-300">
+                  {layer === "fire"
+                    ? "Fire Perimeter"
+                    : layer === "propagation"
+                    ? "Spread Forecast"
+                    : layer === "vulnerability"
+                    ? "High-Impact Areas"
+                    : "Ignition Risk"}
+                </span>
+              </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
                 {layer === "ignition"
                   ? "Rule-based environmental susceptibility (not a trained real-world ML model)."
@@ -322,8 +333,8 @@ export const CommandPage: React.FC = () => {
         />
 
         <div className="command-card flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
-          <div className="flex items-center gap-2 font-medium text-slate-100">
-            <span className="h-2 w-2 rounded-full bg-orange-400" />
+          <div className="flex items-center gap-2 font-medium text-slate-100" aria-live="polite">
+            <span className="status-dot-pulse h-2 w-2 shrink-0 rounded-full bg-orange-400" aria-hidden="true" />
             <span>{liveNarration}</span>
           </div>
           {simEvents.length > 0 && (

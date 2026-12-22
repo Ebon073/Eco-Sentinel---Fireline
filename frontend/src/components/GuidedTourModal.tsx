@@ -51,19 +51,27 @@ export const GuidedTourModal: React.FC = () => {
       aria-label="Guided Demo Tour"
     >
       <div className="command-card w-full max-w-md space-y-4 p-5 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
-            <Compass className="h-4 w-4" />
-            Guided Demo ({stepIdx + 1} / {steps.length})
+        <div className="space-y-2 border-b border-slate-800 pb-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+              <Compass className="h-4 w-4" />
+              Guided Demo ({stepIdx + 1} / {steps.length})
+            </div>
+            <button
+              type="button"
+              onClick={() => setTourOpen(false)}
+              aria-label="Close tour"
+              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setTourOpen(false)}
-            aria-label="Close tour"
-            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="h-1 w-full overflow-hidden rounded-full bg-slate-800">
+            <div
+              className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-200"
+              style={{ width: `${Math.round(((stepIdx + 1) / steps.length) * 100)}%` }}
+            />
+          </div>
         </div>
 
         <div>

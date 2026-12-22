@@ -35,15 +35,23 @@ export const KpiCard: React.FC<{
   icon?: React.ComponentType<{ className?: string }>;
   accentClass?: string;
 }> = ({ label, value, unit, hint, tooltip, icon: Icon, accentClass = "text-slate-100" }) => (
-  <div className="command-card-interactive p-4">
+  <div className="command-card-interactive relative overflow-hidden p-4">
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-70"
+    />
     <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-300">
       <span className="truncate">{label}</span>
       <span className="flex items-center gap-1">
         {tooltip && <InfoTooltip text={tooltip} label={label} align="right" />}
-        {Icon && <Icon className="h-4 w-4 shrink-0 text-slate-400" />}
+        {Icon && (
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700/70 bg-slate-900/80">
+            <Icon className={`h-3.5 w-3.5 ${accentClass}`} />
+          </span>
+        )}
       </span>
     </div>
-    <div className={`mt-2 flex items-baseline gap-1.5 font-mono text-2xl font-bold ${accentClass}`}>
+    <div className={`mt-2 flex items-baseline gap-1.5 font-mono text-2xl font-bold tracking-tight tabular-nums ${accentClass}`}>
       <span>{value}</span>
       {unit && <span className="text-xs font-normal text-slate-400">{unit}</span>}
     </div>
@@ -59,9 +67,9 @@ export const SectionCard: React.FC<{
   className?: string;
 }> = ({ title, subtitle, action, children, className = "" }) => (
   <section className={`command-card p-4 sm:p-5 ${className}`}>
-    <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+    <div className="mb-3.5 flex flex-wrap items-start justify-between gap-2 border-b border-slate-800/70 pb-3">
       <div>
-        <h2 className="text-base font-semibold text-slate-100">{title}</h2>
+        <h2 className="text-base font-semibold tracking-tight text-slate-100">{title}</h2>
         {subtitle && <p className="mt-0.5 text-xs text-slate-400">{subtitle}</p>}
       </div>
       {action}
